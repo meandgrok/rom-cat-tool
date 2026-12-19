@@ -1,0 +1,12 @@
+{
+    "title":  "ROM CAT",
+    "sku":  "cc.rom",
+    "id":  "rom-cat",
+    "profile":  "desk",
+    "width":  1180,
+    "height":  780,
+    "debug":  false,
+    "port":  43132,
+    "spawn": "python prod\\romcat_sys\\server.py",
+    "description":  "Common core catalogs: the catalog of rom makers and their roms."
+}

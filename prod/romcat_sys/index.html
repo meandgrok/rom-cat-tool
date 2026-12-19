@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="DEX_DARK">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROM CAT · cc.rom</title>
+  <link rel="stylesheet" href="/rom-cart-face.css" />
+  <link rel="stylesheet" href="/app.css?v=20261216-confirm" />
+  <link rel="stylesheet" href="/rom-page.css?v=20261213-polish" />
+  <link rel="stylesheet" href="/rom-editor.css?v=20261213-polish" />
+  <script src="/skins/dsc-load.js" data-rom="cc.rom" data-pick></script>
+  <link rel="stylesheet" href="/mypi/libs/colorpick/colorpick.css" />
+</head>
+<body class="rc theme-toystore">
+  <div class="rc-bg" aria-hidden="true">
+    <div class="rc-bg-line rc-bg-a">ROM CAT · TOY AISLE</div>
+    <div class="rc-bg-line rc-bg-b">MAKERS · CASES · LITTLE PLASTIC WORLDS</div>
+  </div>
+
+  <header class="rc-bar dex-shell" data-deck-chrome>
+    <span class="dex-shell-spine" aria-hidden="true"></span>
+    <span class="rc-chip dex-shell-chip" data-deck-menu title="cc.rom · Deck menu (Alt+M)">ROM</span>
+    <span class="rc-logo dex-shell-mark" data-shell-stamp="CATALOG">ROM <strong>Cat</strong></span>
+    <span class="rc-drag dex-shell-drag" data-deck-drag aria-hidden="true"></span>
+    <span class="dex-shell-tape" aria-hidden="true"></span>
+    <div class="rc-win" data-deck-window-controls></div>
+  </header>
+
+  <!-- Always-on catalog rail (IDA03) -->
+  <aside class="rc-catalog-rail" id="catalogRail" aria-label="Catalog rail">
+    <span class="rc-rail-mark">CATALOG</span>
+    <p class="rc-kicker" id="kicker">opening the catalog…</p>
+    <span class="rc-rail-stats" id="railStats"></span>
+  </aside>
+
+  <main class="rc-main">
+    <!-- PRODUCER LIST -->
+    <section id="viewProducers" class="rc-view">
+      <div class="rc-toolbar">
+        <h1 class="rc-h">Producers</h1>
+        <button type="button" class="rc-btn" id="btnShowHidden" aria-pressed="false" hidden>Show hidden</button>
+        <button type="button" class="rc-btn" id="btnNewProducer">+ Producer</button>
+      </div>
+      <ul class="rc-shelf" id="producerShelf"></ul>
+    </section>
+
+    <!-- ONE PRODUCER -->
+    <section id="viewProducer" class="rc-view" hidden>
+      <article class="rc-bay-strip" id="producerCard"></article>
+      <div class="rc-toolbar rc-toolbar-stock">
+        <h2 class="rc-h">ROMs · shelf stock</h2>
+        <button type="button" class="rc-btn" id="btnShowHiddenRoms" aria-pressed="false" hidden>Show hidden</button>
+        <button type="button" class="rc-btn rc-btn-primary" id="btnNewRom">+ ROM</button>
+      </div>
+      <ul class="rc-bins" id="romBins"></ul>
+    </section>
+
+    <!-- ONE ROM: readable page (Edit opens the same editor below) -->
+    <section id="viewRom" class="rc-view rc-rom-page" hidden>
+      <article id="romPage"></article>
+    </section>
+
+    <!-- FORMS (editors open as full pages inside main; same fields, same ids) -->
+    <dialog class="rc-dialog rc-editor rc-editor-producer" id="dlgProducer">
+      <form method="dialog" id="formProducer" class="rc-form">
+        <nav class="rc-crumbs rc-ed-crumbs" id="p_crumbs" aria-label="Breadcrumb"></nav>
+        <header class="rc-ed-head">
+          <p class="rc-kick" id="p_kick">Producer editor</p>
+          <h3 class="rc-form-h" id="dlgProducerTitle">Producer</h3>
+          <p class="rc-ed-sub" id="p_sub"></p>
+        </header>
+        <input type="hidden" name="id" id="p_id" />
+        <div class="rc-ed-body">
+          <section class="rc-ed-sec rc-ed-sec-main" aria-label="About">
+            <h4 class="rc-ed-sec-h">About</h4>
+        <label>Company name <input name="name" id="p_name" required /></label>
+        <label>Mission statement <textarea name="mission" id="p_mission" rows="3"></textarea></label>
+        <label>Free notes <textarea name="notes" id="p_notes" rows="2"></textarea></label>
+          </section>
+          <section class="rc-ed-sec" aria-label="Catalog card">
+            <h4 class="rc-ed-sec-h">Catalog card</h4>
+        <label>Company chip code <input name="chip_code" id="p_chip" placeholder="CO.DCC" /></label>
+        <label>Current hands operator (VEN) <input name="hands_ven" id="p_hands" placeholder="DCO" /></label>
+        <label>Address <input name="address" id="p_address" placeholder="Maker_CC/…" /></label>
+          </section>
+        </div>
+        <p class="rc-form-err" id="p_err" hidden></p>
+        <div class="rc-form-actions">
+          <button type="submit" class="rc-btn rc-btn-primary" value="save">File Card</button>
+          <button type="button" class="rc-btn" id="p_cancel">Cancel</button>
+          <button type="button" class="rc-btn rc-btn-danger" id="p_delete" hidden>Hide from catalog</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="rc-dialog rc-dialog-rom rc-editor rc-editor-rom" id="dlgRom">
+      <form method="dialog" id="formRom" class="rc-form rc-form-rom">
+        <nav class="rc-crumbs rc-ed-crumbs" id="r_crumbs" aria-label="Breadcrumb"></nav>
+        <header class="rc-ed-head">
+          <p class="rc-kick" id="r_kick">ROM editor</p>
+        <h3 class="rc-form-h" id="dlgRomTitle">ROM</h3>
+          <p class="rc-ed-sub" id="r_sub"></p>
+        </header>
+        <div class="rc-form-rom-grid">
+          <div class="rc-form-rom-fields">
+            <input type="hidden" name="id" id="r_id" />
+            <input type="hidden" name="producer_id" id="r_producer" />
+            <section class="rc-ed-sec" aria-label="About">
+              <h4 class="rc-ed-sec-h">About</h4>
+            <label>ROM name <input name="name" id="r_name" required /></label>
+            <label>Description <textarea name="description" id="r_desc" rows="2"></textarea></label>
+            <label>Free notes <textarea name="notes" id="r_notes" rows="2"></textarea></label>
+            </section>
+            <section class="rc-ed-sec" aria-label="Catalog card">
+              <h4 class="rc-ed-sec-h">Catalog card</h4>
+            <label>ROM chip code (SKU) <input name="chip_code" id="r_chip" placeholder="cc.rom" /></label>
+            <label>Release status
+              <select name="status" id="r_status">
+                <option value="idea">idea</option>
+                <option value="desk">desk</option>
+                <option value="live">live</option>
+                <option value="shipped">shipped</option>
+                <option value="mausoleum">mausoleum</option>
+                <option value="broken">broken</option>
+              </select>
+            </label>
+            <label>Address <input name="address" id="r_address" /></label>
+            <label class="rc-check"><input type="checkbox" id="r_launcher" /> Show on ROM Launcher (start menu)</label>
+            </section>
+            <section class="rc-ed-sec" aria-label="Case and plate">
+              <h4 class="rc-ed-sec-h">Case &amp; plate</h4>
+            <div class="rc-case-shell-block rc-wardrobe" id="r_wardrobe">
+              <div class="rc-case-shell-lab">Case wardrobe · cubie, flower pot, icon, classicboi, julie</div>
+              <div class="rc-wd-types" id="r_wd_types" role="group" aria-label="case type">
+                <button type="button" class="rc-shell-btn is-on" id="r_shell_classicboi" data-shell="classicboi">classicboi</button>
+                <button type="button" class="rc-shell-btn" id="r_shell_julie" data-shell="julie">julie</button>
+              </div>
+              <input type="hidden" id="r_case_shell" value="classicboi" />
+              <div class="rc-wd-looks" id="r_wd_looks" role="group" aria-label="look" hidden></div>
+              <div class="rc-julie-tint-row" id="r_julie_tint_row" style="display:none;">
+                <span class="rc-hint">julie tint · presets or custom #hex (intense OK)</span>
+                <div class="rc-julie-tints" id="r_julie_tints"></div>
+                <label class="rc-julie-custom">
+                  custom
+                  <button type="button" class="rc-julie-swatch" id="r_julie_swatch" style="--sw:#c01830" title="pick any julie plastic" aria-haspopup="dialog"></button><!-- skin-lint: data (default julie plastic) -->
+                  <input type="color" id="r_julie_color" class="cp-native-color" value="#c01830" title="pick any julie plastic" />
+                  <input type="text" id="r_julie_hex" maxlength="9" placeholder="#c01830" spellcheck="false" />
+                </label>
+                <input type="hidden" id="r_julie_tint" value="red" />
+              </div>
+              <div class="rc-wd-opts" id="r_wd_opts" hidden>
+                <label class="rc-check"><input type="checkbox" id="r_case_decay" /> Wilts when unused (decay)</label>
+                <label class="rc-check"><input type="checkbox" id="r_daily" /> Daily rom (asks for water every day)</label>
+                <label class="rc-wd-stage">Wilt preview
+                  <input type="range" id="r_wd_stage" min="0" max="6" step="1" value="0" />
+                  <span class="rc-wd-stage-lab" id="r_wd_stage_lab">now</span>
+                </label>
+                <div class="rc-wd-install">
+                  <button type="button" class="rc-btn" id="r_wd_install">Install .romfit…</button>
+                  <input type="text" id="r_wd_path" placeholder="C:\path\to\pack.romfit" spellcheck="false" hidden />
+                  <span class="rc-hint" id="r_wd_msg"></span>
+                </div>
+              </div>
+            </div>
+            <label>Logo plate CSS
+              <span class="rc-hint">Paste CSS for the launcher cart sticker. Leave blank for classic.</span>
+              <textarea name="plate_css" id="r_plate_css" rows="3" spellcheck="false" placeholder="background: linear-gradient(160deg, #1a1020, #08060c);&#10;color: #f0c060;"></textarea>
+            </label>
+            </section>
+          </div>
+          <div class="rc-plate-preview-wrap" aria-label="Full ROM case preview">
+            <div class="rc-plate-preview-lab">Case preview</div>
+            <div class="rc-plate-preview-cart shell-classicboi" id="r_case_preview" title="cart face (shared)">
+              <span class="rc-prev-shell" aria-hidden="true"></span>
+              <span class="rc-prev-notch" aria-hidden="true"></span>
+              <span class="rc-prev-well" aria-hidden="true"></span>
+              <span class="rc-prev-badge" id="r_prev_badge">ROM</span>
+              <div class="rc-plate-preview-plate" id="r_plate_preview">ROM NAME</div>
+              <span class="rc-prev-sku" id="r_prev_sku">CO.SKU</span>
+              <span class="rc-prev-shutter" aria-hidden="true"></span>
+              <span class="rc-prev-pins" aria-hidden="true"></span>
+            </div>
+            <div class="rc-plate-preview-cart rc-wd-fit-preview" id="r_fit_preview" hidden></div>
+            <span class="rc-hint" id="r_prev_hint">classicboi / julie · name follows field</span>
+          </div>
+        </div>
+        <p class="rc-form-err" id="r_err" hidden></p>
+        <div class="rc-form-actions">
+          <button type="submit" class="rc-btn rc-btn-primary" value="save">File Card</button>
+          <button type="button" class="rc-btn" id="r_cancel">Cancel</button>
+          <button type="button" class="rc-btn rc-btn-danger" id="r_delete" hidden>Hide from catalog</button>
+        </div>
+      </form>
+    </dialog>
+
+    <p class="rc-foot" id="foot">Dewey Catalog Co. · the braid holds if this ROM is on its own shelf</p>
+  </main>
+
+  <!-- one polite status line for messages (no alert popups) -->
+  <div class="rc-toast" id="rcStatus" role="status" aria-live="polite" aria-atomic="true">
+    <span class="rc-toast-text" id="rcStatusText"></span>
+    <button type="button" class="rc-btn rc-btn-compact rc-toast-x" id="rcStatusX">Dismiss</button>
+  </div>
+
+  <!-- in-ROM confirm (replaces the browser confirm) -->
+  <dialog class="rc-dialog rc-confirm" id="dlgConfirm" aria-labelledby="confirmTitle" aria-describedby="confirmMsg">
+    <div class="rc-confirm-body">
+      <h2 class="rc-form-h" id="confirmTitle"></h2>
+      <p class="rc-confirm-msg" id="confirmMsg"></p>
+      <div class="rc-form-actions">
+        <button type="button" class="rc-btn" id="confirmNo">Cancel</button>
+        <button type="button" class="rc-btn rc-btn-primary" id="confirmYes">OK</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="/cases/romfit-load.js"></script>
+    <script src="/mypi/libs/colorpick/colorpick.js"></script>
+  <script src="/mypi/libs/colorpick/colorpick-bind.js"></script>
+  <script src="/app.js?v=20261216-confirm"></script>
+</body>
+</html>

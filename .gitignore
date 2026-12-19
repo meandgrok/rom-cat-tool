@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+desk-server.log
+*.log
+
+# local catalog written on first start
+prod/romcat_sys/data/

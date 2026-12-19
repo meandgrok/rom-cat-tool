@@ -1,0 +1,1249 @@
+/* ROM Cat · cc.rom
+   DEX DARK, same as the rest of the CC set (Surface, File Cabinet, MED).
+   skinroles2 20261119: app.css, rom-page.css and rom-editor.css read --rc-* working tokens only; this file
+   defines them. Own look = the DEX_DARK values below (:root:not([data-dsc-skin])); with a skin every --rc-*
+   token is a shared --dex-role-* answer and the title bar is dex-shell.css. Case shells, julie plastic and
+   tint swatches (--julie, --sw) are the ROM's data and keep their colors.
+   Lint: Maker_CC\ROM_DECK\skins\tools\skin_lint.py (target 0). Guide: skins\docs\SHADE_SPEC.md */
+
+:root {
+  /* the producer hue: app.js sets it per view (var(--rc-accent) for the CC set) */
+  --hue: var(--rc-accent);
+  --dex-cap-h: 36px;
+  --dex-radius: 10px;
+  --dex-strip-h: 40px;
+  --dex-scroll-size: 8px;
+}
+:root:not([data-dsc-skin]) {
+  --dex-cap-bg: #0a0c12;
+  --dex-cap-ink: #d8dee8;
+  --dex-cap-rule: rgba(120, 140, 200, 0.35);
+  --dex-cap-gem: linear-gradient(135deg, #6a8cff, #a070ff);
+  --dex-cap-close: #c42b1c;
+  --dex-cap-close-ink: #fff;
+  --dex-cap-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --dex-cap-mark-hover: rgba(255, 255, 255, 0.08);
+  --dex-cap-btn-hover: rgba(255, 255, 255, 0.1);
+  --dex-cap-gem-glow: 0 0 10px rgba(100, 130, 255, 0.5);
+  --dex-menu-rule: rgba(120, 140, 200, 0.3);
+  --dex-menu-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --dex-menu-sep: rgba(120, 140, 200, 0.2);
+  --dex-hint-ink: rgba(220, 230, 240, 0.75);
+  --dex-hint-rule: rgba(120, 140, 200, 0.25);
+  --dex-panel: #12151e;
+  --dex-panel-hi: #1c2030;
+  --dex-panel-mid: #1a2030;
+  --dex-well: #0e1016;
+  --dex-hover: rgba(106, 140, 255, 0.18);
+  --dex-strip: #0a0c12;
+  --dex-strip-ink: #d8dee8;
+  --dex-strip-rule: rgba(120, 140, 200, 0.35);
+  --dex-strip-soft: rgba(216, 222, 232, 0.7);
+  --dex-strip-soft-hi: rgba(216, 222, 232, 0.75);
+  --dex-ghost: rgba(216, 222, 232, 0.08);
+  --dex-ghost-rule: rgba(216, 222, 232, 0.18);
+  --dex-ghost-edge: rgba(216, 222, 232, 0.28);
+  --dex-paper: #12151e;
+  --dex-paper-deep: #1a1e2a;
+  --dex-paper-deep-a90: rgba(26, 30, 42, 0.9);
+  --dex-grid: rgba(106, 140, 255, 0.08);
+  --dex-grid-major: rgba(106, 140, 255, 0.16);
+  --dex-ink: #e4e8f0;
+  --dex-mute: #8b93a7;
+  --dex-mute-hi: #9aa3b8;
+  --dex-mute-lo: #6d7588;
+  --dex-accent: #6a8cff;
+  --dex-accent-hi: #a070ff;
+  --dex-accent-lo: #4a6ad4;
+  --dex-accent-a07: rgba(106, 140, 255, 0.07);
+  --dex-accent-a16: rgba(106, 140, 255, 0.16);
+  --dex-accent-a28: rgba(106, 140, 255, 0.28);
+  --dex-accent-a45: rgba(106, 140, 255, 0.45);
+  --dex-accent-a55: rgba(106, 140, 255, 0.55);
+  --dex-warm: #6bbf7a;
+  --dex-bad: #e07a7a;
+  --dex-danger-soft: rgba(196, 32, 42, 0.35);
+  --dex-stage-bg: #fff;
+  --dex-cap-bg-a22: rgba(10, 12, 18, 0.22);
+  --dex-cap-bg-a82: rgba(10, 12, 18, 0.82);
+  --dex-font: "Segoe UI", system-ui, sans-serif;
+  --dex-font-chip: "Special Elite", "Courier New", monospace;
+  --dex-font-mono: ui-monospace, Consolas, monospace;
+  --dex-win-shadow: 0 10px 34px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --dex-win-shadow-back: 0 8px 28px rgba(0, 0, 0, 0.45), 0 1px 4px rgba(0, 0, 0, 0.3);
+  --dex-win-shadow-front: 0 12px 38px rgba(0, 0, 0, 0.55), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --dex-drop-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --dex-pop-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --dex-sheet-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  --dex-chip-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.45);
+  --dex-backdrop: rgba(0, 0, 0, 0.55);
+  --dex-backdrop-lo: rgba(0, 0, 0, 0.45);
+  --dex-chip-ink: #0a0c12;
+  --dex-scroll-track: #0a0c12;
+  --dex-scroll-rule: rgba(120, 140, 200, 0.18);
+  --dex-scroll-thumb: linear-gradient(180deg, #4a5a88 0%, #2a3458 100%);
+  --dex-scroll-thumb-edge: #1a2038;
+  --dex-scroll-thumb-hover: linear-gradient(180deg, #6a8cff 0%, #3a4a88 100%);
+  color-scheme: dark;
+}
+:root:not([data-dsc-skin]) {
+  /* working tokens (skinroles): rules use only these */
+  --rc-accent: var(--dex-accent);
+  --rc-accent-a16: var(--dex-accent-a16);
+  --rc-accent-a28: var(--dex-accent-a28);
+  --rc-accent-hi: var(--dex-accent-hi);
+  --rc-accent-lo: var(--dex-accent-lo);
+  --rc-backdrop-lo: var(--dex-backdrop-lo);
+  --rc-bad: var(--dex-bad);
+  --rc-btn-bg: var(--rc-panel);
+  --rc-btn-hover: var(--rc-panel);
+  --rc-btn-ink: var(--rc-ink);
+  --rc-btn-radius: 4px;
+  --rc-btn-rule: var(--rc-cap-rule);
+  --rc-cap-bg: var(--dex-cap-bg);
+  --rc-cap-gem: var(--dex-cap-gem);
+  --rc-cap-ink: var(--dex-cap-ink);
+  --rc-cap-rule: var(--dex-cap-rule);
+  --rc-chip-bevel: none;
+  --rc-chip-bg: var(--rc-accent);
+  --rc-chip-fg: var(--rc-chip-ink);
+  --rc-chip-ink: var(--dex-chip-ink);
+  --rc-chip-radius: 4px;
+  --rc-danger-soft: var(--dex-danger-soft);
+  --rc-drop-shadow: var(--dex-drop-shadow);
+  --rc-field-bg: var(--rc-panel);
+  --rc-field-ink: var(--rc-ink);
+  --rc-field-radius: 4px;
+  --rc-field-rule: var(--rc-cap-rule);
+  --rc-font: var(--dex-font);
+  --rc-font-chip: var(--dex-font-chip);
+  --rc-font-mono: var(--dex-font-mono);
+  --rc-ghost: var(--dex-ghost);
+  --rc-ink: var(--dex-ink);
+  --rc-mute: var(--dex-mute);
+  --rc-mute-hi: var(--dex-mute-hi);
+  --rc-panel: var(--dex-panel);
+  --rc-panel-hi: var(--dex-panel-hi);
+  --rc-panel-mid: var(--dex-panel-mid);
+  --rc-pop-shadow: var(--dex-pop-shadow);
+  --rc-warm: var(--dex-warm);
+  --rc-well: var(--dex-well);
+  --rc-r-2: 2px;
+  --rc-r-3: 3px;
+  --rc-r-4: 4px;
+  --rc-r-6: 6px;
+  --rc-r-8: 8px;
+  --rc-r-10: 10px;
+}
+/* 2. Skin painted: every working token is a shared role answer */
+:root[data-dsc-skin] {
+  --rc-accent: var(--dex-role-select-mark);
+  --rc-accent-a28: color-mix(in srgb, var(--dex-role-select-mark) 28%, transparent);
+  --rc-backdrop-lo: var(--dex-role-scrim);
+  --rc-bad: var(--dex-bad);
+  --rc-btn-bg: var(--dex-role-btn);
+  --rc-btn-hover: var(--dex-role-btn-hover);
+  --rc-btn-ink: var(--dex-role-btn-ink);
+  --rc-btn-radius: var(--dex-role-btn-radius);
+  --rc-btn-rule: var(--dex-role-btn-edge);
+  --rc-cap-bg: var(--dex-role-bar);
+  --rc-cap-ink: var(--dex-role-bar-ink);
+  --rc-cap-rule: var(--dex-role-edge);
+  --rc-chip-bevel: var(--dex-role-chip-bevel);
+  --rc-chip-bg: var(--dex-role-chip);
+  --rc-chip-fg: var(--dex-role-chip-ink);
+  --rc-chip-ink: var(--dex-role-chip-ink);
+  --rc-chip-radius: var(--dex-role-chip-radius);
+  --rc-field-bg: var(--dex-role-field);
+  --rc-field-ink: var(--dex-role-field-ink);
+  --rc-field-radius: var(--dex-role-field-radius);
+  --rc-field-rule: var(--dex-role-field-edge);
+  --rc-font: var(--dex-role-font);
+  --rc-font-chip: var(--dex-role-font-label);
+  --rc-font-mono: var(--dex-role-font-mono);
+  --rc-ink: var(--dex-role-ink);
+  --rc-mute: var(--dex-role-mute);
+  --rc-mute-hi: var(--dex-role-mute);
+  --rc-panel: var(--dex-role-panel);
+  --rc-panel-hi: var(--dex-role-card);
+  --rc-panel-mid: var(--dex-role-panel);
+  --rc-pop-shadow: var(--dex-role-pop-shadow);
+  --rc-well: var(--dex-role-app);
+  --rc-r-2: var(--dex-role-radius-sm);
+  --rc-r-3: var(--dex-role-radius-sm);
+  --rc-r-4: var(--dex-role-radius-sm);
+  --rc-r-6: var(--dex-role-radius);
+  --rc-r-8: var(--dex-role-radius);
+  --rc-r-10: var(--dex-role-radius);
+  --rc-ghost: color-mix(in srgb, var(--dex-role-ink) 8%, transparent);
+  --rc-accent-a16: color-mix(in srgb, var(--dex-role-select-mark) 16%, transparent);
+  --rc-drop-shadow: var(--dex-role-shadow);
+  --rc-cap-gem: var(--dex-role-chip);
+  --rc-warm: var(--dex-good);
+  --rc-accent-hi: var(--dex-role-select-mark);
+  --rc-danger-soft: color-mix(in srgb, var(--dex-bad) 35%, transparent);
+  --rc-accent-lo: var(--dex-role-select-mark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+/* 800×600: readable density (was too zoomed-out at 12.5) */
+html {
+  font-size: 18px;
+}
+
+body.rc {
+  font-family: var(--rc-font);
+  font-size: 1rem;
+  color: var(--rc-ink);
+  background: var(--rc-well);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Toy aisle face (replaces brown-gold gameshelf / industrial) ── */
+body.rc.theme-toystore {
+  background: var(--rc-well);
+  color: var(--rc-ink);
+}
+
+body.rc.theme-toystore .rc-bg {
+  opacity: 0.07;
+}
+body.rc.theme-toystore .rc-bg-line {
+  color: var(--rc-accent);
+  font-family: var(--rc-font);
+  font-weight: 800;
+}
+
+/* ── chrome bar — leave room for host min/max/close ── */
+.rc-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+.rc-bg-line {
+  position: absolute;
+  white-space: nowrap;
+  letter-spacing: 0.2em;
+}
+.rc-bg-a {
+  top: 38%;
+  left: -6%;
+  transform: rotate(-7deg);
+  font-size: 1.35rem;
+}
+.rc-bg-b {
+  top: 58%;
+  left: 8%;
+  transform: rotate(4deg);
+  font-size: 0.85rem;
+}
+
+.rc-bar { position: relative; z-index: 20; min-width: 0; }
+:where(:root:not([data-dsc-skin])) .rc-bar {
+  position: relative;
+  z-index: 20;
+  flex: 0 0 1.7rem;
+  height: 1.7rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0 0.35rem 0 0.5rem;
+  background: linear-gradient(180deg, var(--rc-cap-bg) 0%, var(--rc-cap-bg) 100%);
+  color: var(--rc-ink);
+  border-bottom: 2px solid var(--rc-accent);
+  min-width: 0;
+}
+:where(:root:not([data-dsc-skin])) .rc-logo {
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  color: var(--rc-ink);
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+:where(:root:not([data-dsc-skin])) .rc-logo strong {
+  color: var(--rc-accent);
+}
+.rc-sku {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  opacity: 0.7;
+  letter-spacing: 0.03em;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+:where(:root:not([data-dsc-skin])) .rc-drag {
+  flex: 1 1 auto;
+  min-width: 1.5rem;
+  height: 0.85rem;
+  cursor: grab;
+  opacity: 0.35;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 2px,
+    var(--rc-ghost) 2px,
+    var(--rc-ghost) 3px
+  );
+}
+.rc-win {
+  flex: 0 0 auto;
+  min-width: 4.5rem;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  z-index: 30;
+}
+
+/* ── always-on catalog rail ── */
+.rc-catalog-rail {
+  position: relative;
+  z-index: 15;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.65rem;
+  background:
+    linear-gradient(90deg, var(--rc-accent-a16), var(--rc-accent-a16) 55%, var(--rc-accent-a16));
+  border-bottom: 1px solid var(--rc-accent-a28);
+  box-shadow: var(--rc-drop-shadow);
+  min-width: 0;
+}
+.rc-rail-mark {
+  flex: 0 0 auto;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--rc-chip-ink);
+  background: var(--rc-cap-gem);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--rc-r-3);
+}
+.rc-kicker {
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-mute);
+  border: none;
+  padding: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rc-rail-stats {
+  flex: 0 0 auto;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-ink);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+.rc-rail-pip {
+  display: inline-block;
+  min-width: 1.15rem;
+  text-align: center;
+  font-weight: 700;
+  padding: 0.08rem 0.25rem;
+  border-radius: var(--rc-r-3);
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-cap-rule);
+  color: var(--rc-accent);
+}
+.rc-rail-dot {
+  opacity: 0.4;
+  margin: 0 0.1rem;
+}
+
+/* ── main ── */
+.rc-main {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0.55rem 0.7rem 0.85rem;
+  width: 100%;
+}
+
+.rc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.55rem;
+}
+.rc-toolbar-stock {
+  margin-top: 0.45rem;
+}
+.rc-h {
+  margin: 0;
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  color: var(--rc-ink);
+}
+
+.rc-btn {
+  font-family: var(--rc-font-mono);
+  font-size: 0.65rem;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid var(--rc-btn-rule);
+  background: var(--rc-btn-bg);
+  color: var(--rc-btn-ink);
+  cursor: pointer;
+  border-radius: var(--rc-btn-radius);
+}
+.rc-btn:hover {
+  border-color: var(--rc-accent);
+  background: var(--rc-btn-hover);
+}
+.rc-btn-primary {
+  background: linear-gradient(180deg, var(--rc-accent), var(--rc-accent));
+  border-color: var(--rc-accent);
+  color: var(--rc-chip-ink);
+}
+.rc-btn-primary:hover {
+  filter: brightness(1.06);
+  color: var(--rc-chip-ink);
+  background: linear-gradient(180deg, var(--rc-accent), var(--rc-accent));
+}
+.rc-btn-danger {
+  color: var(--rc-bad);
+  border-color: var(--rc-bad);
+  margin-left: auto;
+}
+.rc-btn-compact {
+  padding: 0.22rem 0.4rem;
+  font-size: 0.7rem;
+}
+
+.rc-back,
+.rc-back-inline {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  background: none;
+  border: none;
+  color: var(--rc-accent);
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  margin: 0;
+}
+.rc-back:hover,
+.rc-back-inline:hover {
+  color: var(--rc-bad);
+}
+
+/* ── producer tiles (cute cards, candy tab — not screws) ── */
+.rc-shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.2rem, 1fr));
+  gap: 0.55rem 0.55rem;
+  align-items: stretch;
+}
+.rc-shelf-item,
+.rc-producer-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  height: 6.8rem;
+  min-height: 6.8rem;
+  max-height: 6.8rem;
+  padding: 0.55rem 0.5rem 0.4rem;
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-8);
+  box-shadow: var(--rc-pop-shadow);
+  cursor: pointer;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  overflow: hidden;
+  transform: none;
+  background-image: none;
+}
+.rc-producer-tile:hover {
+  border-color: var(--rc-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--rc-pop-shadow);
+}
+.rc-tile-tab {
+  position: absolute;
+  top: 0;
+  left: 0.6rem;
+  width: 1.5rem;
+  height: 0.28rem;
+  border-radius: 0 0 var(--rc-r-3) var(--rc-r-3);
+  background: var(--rc-accent);
+}
+.rc-producer-tile.hue-0 { border-top: 3px solid var(--rc-accent); }
+.rc-producer-tile.hue-1 { border-top: 3px solid var(--rc-accent); }
+.rc-producer-tile.hue-2 { border-top: 3px solid var(--rc-accent); }
+.rc-producer-tile.hue-3 { border-top: 3px solid var(--rc-accent); }
+.rc-producer-tile.hue-4 { border-top: 3px solid var(--rc-accent); }
+.rc-producer-tile.hue-0 .rc-tile-tab,
+.rc-producer-tile.hue-1 .rc-tile-tab,
+.rc-producer-tile.hue-2 .rc-tile-tab,
+.rc-producer-tile.hue-3 .rc-tile-tab,
+.rc-producer-tile.hue-4 .rc-tile-tab {
+  background: var(--rc-accent);
+}
+
+.rc-shelf-name {
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  color: var(--rc-ink);
+}
+.rc-shelf-chip {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-accent);
+  letter-spacing: 0.02em;
+}
+.rc-shelf-meta {
+  margin: 0.1rem 0 0;
+  font-size: 0.7rem;
+  line-height: 1.25;
+  color: var(--rc-mute);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1;
+}
+.rc-shelf-count {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  margin-top: auto;
+  padding-top: 0.2rem;
+  border-top: 1px dashed var(--rc-cap-rule);
+  color: var(--rc-mute);
+}
+.rc-count-pip {
+  display: inline-block;
+  min-width: 1rem;
+  padding: 0.05rem 0.22rem;
+  margin-right: 0.15rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-cap-rule);
+  color: var(--rc-accent);
+  border-radius: var(--rc-r-3);
+}
+
+/* ── open producer: compact strip (not a giant empty card) ── */
+.rc-bay-strip {
+  background: var(--rc-panel);
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-8);
+  padding: 0.4rem 0.55rem 0.4rem;
+  box-shadow: var(--rc-drop-shadow);
+  margin: 0;
+}
+.rc-bay-strip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.rc-bay-id {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+}
+.rc-bay-id .rc-index-name {
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 0.92rem;
+  color: var(--rc-ink);
+}
+.rc-bay-id .rc-index-chip {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-accent);
+}
+.rc-bay-oneliner {
+  margin: 0.2rem 0 0;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-mute);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── ROM stock shelf: carts are the product, soft retail tray ── */
+.rc-rom-shelf {
+  list-style: none;
+  margin: 0;
+  padding: 0.65rem 0.45rem 0.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.65rem 0.5rem;
+  align-items: start;
+  background:
+    linear-gradient(180deg, var(--rc-panel) 0%, var(--rc-panel) 100%);
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-10);
+  box-shadow: var(--rc-pop-shadow);
+}
+.rc-rom-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.rc-rom-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 13.2rem;
+  min-height: 13.2rem;
+  max-height: 13.2rem;
+  padding: 0.45rem 0.3rem 0.35rem;
+  margin: 0;
+  text-align: center;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-10);
+  background: linear-gradient(180deg, var(--rc-panel) 0%, var(--rc-panel) 100%);
+  box-shadow: var(--rc-pop-shadow);
+  overflow: hidden;
+}
+.rc-rom-product:hover {
+  border-color: var(--rc-accent);
+  transform: translateY(-2px);
+  box-shadow: var(--rc-pop-shadow);
+}
+/* soft hang tab — toy blister, not industrial bolt */
+.rc-rom-peg {
+  position: absolute;
+  top: 0.22rem;
+  left: 50%;
+  width: 1.5rem;
+  height: 0.28rem;
+  margin-left: -0.8rem;
+  border-radius: 0 0 var(--rc-r-4) var(--rc-r-4);
+  background: linear-gradient(180deg, var(--rc-backdrop-lo), var(--rc-panel-hi));
+  box-shadow: var(--rc-drop-shadow);
+  z-index: 3;
+}
+.rc-rom-peg::after {
+  display: none;
+}
+
+/* footprint / plate / pins: rom-cart-face.css (shared with Launcher) */
+.rc-rom-face {
+  margin: 0.55rem auto 0.3rem;
+  flex: 0 0 auto;
+}
+
+.rc-rom-product-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  padding: 0 0.1rem;
+}
+.rc-rom-product-name {
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 0.7rem;
+  line-height: 1.15;
+  color: var(--rc-ink);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-rom-product-sub {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rc-mute);
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.rc-rom-product .rc-status {
+  margin: 0 0 0.05rem;
+  font-size: 0.7rem;
+  padding: 0.1rem 0.3rem;
+  letter-spacing: 0.06em;
+  justify-self: center;
+  grid-column: auto;
+  grid-row: auto;
+}
+.rc-rom-card-actions {
+  display: flex;
+  gap: 0.25rem;
+}
+.rc-rom-card-actions .rc-btn {
+  flex: 1;
+  font-size: 0.7rem;
+  padding: 0.18rem 0.25rem;
+}
+
+/* status chips — soft candy stamps on light aisle */
+.rc-status {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.12rem 0.3rem;
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-3);
+  background: var(--rc-panel);
+  color: var(--rc-mute);
+}
+.rc-status[data-s="desk"] {
+  background: var(--rc-panel-hi);
+  border-color: var(--rc-warm);
+  color: var(--rc-warm);
+}
+.rc-status[data-s="shipped"] {
+  background: var(--rc-panel);
+  border-color: var(--rc-accent-hi);
+  color: var(--rc-accent-hi);
+}
+.rc-status[data-s="idea"] {
+  background: var(--rc-panel-hi);
+  border-color: var(--rc-accent);
+  color: var(--rc-accent);
+}
+.rc-status[data-s="mausoleum"] {
+  background: var(--rc-panel-hi);
+  border-color: var(--rc-cap-rule);
+  border-style: dashed;
+  color: var(--rc-mute);
+}
+.rc-status[data-s="broken"] {
+  background: var(--rc-danger-soft);
+  border-color: var(--rc-bad);
+  border-style: dashed;
+  color: var(--rc-bad);
+}
+
+/* ── dialogs ── */
+.rc-dialog {
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-10);
+  padding: 0;
+  max-width: min(36rem, 94vw);
+  background: var(--rc-panel);
+  color: var(--rc-ink);
+  box-shadow: var(--rc-pop-shadow);
+}
+.rc-dialog::backdrop {
+  background: var(--rc-backdrop-lo);
+}
+.rc-dialog-rom {
+  max-width: min(42rem, 96vw);
+}
+.rc-form {
+  padding: 0.75rem 0.85rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rc-form-h {
+  margin: 0 0 0.25rem;
+  font-family: var(--rc-font);
+  font-weight: 800;
+  font-size: 1rem;
+}
+.rc-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-mute);
+  letter-spacing: 0.03em;
+}
+.rc-form input,
+.rc-form textarea,
+.rc-form select {
+  font-family: var(--rc-font-mono);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--rc-field-rule);
+  border-radius: var(--rc-field-radius);
+  background: var(--rc-field-bg);
+  color: var(--rc-field-ink);
+}
+.rc-form #r_plate_css {
+  font-size: 0.68rem;
+  min-height: 3.5rem;
+  white-space: pre;
+  tab-size: 2;
+}
+.rc-check {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.4rem !important;
+}
+.rc-hint {
+  font-size: 0.7rem;
+  color: var(--rc-mute);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.rc-form-rom-grid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem 1rem;
+  align-items: start;
+}
+.rc-form-rom-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+@media (max-width: 520px) {
+  .rc-form-rom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rc-case-shell-block {
+  margin: 0.15rem 0;
+  padding: 0.4rem 0.45rem 0.45rem;
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-6);
+  background: var(--rc-panel);
+}
+.rc-case-shell-lab {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rc-mute);
+  margin-bottom: 0.3rem;
+}
+.rc-case-shell-toggle {
+  display: flex;
+  gap: 0.3rem;
+}
+.rc-shell-btn {
+  flex: 1;
+  font-family: var(--rc-font-mono);
+  font-size: 0.65rem;
+  padding: 0.35rem 0.4rem;
+  border: 1px solid var(--rc-btn-rule);
+  background: var(--rc-btn-bg);
+  color: var(--rc-btn-ink);
+  cursor: pointer;
+  border-radius: var(--rc-btn-radius);
+}
+.rc-shell-btn.is-on {
+  border-color: var(--rc-accent);
+  background: var(--rc-panel);
+  font-weight: 700;
+  color: var(--rc-accent);
+}
+.rc-julie-tint-row {
+  margin-top: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+.rc-julie-tints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28rem;
+}
+.rc-tint-swatch {
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: var(--rc-r-2);
+  border: none;
+  background: var(--sw, var(--rc-panel-mid));
+  cursor: pointer;
+  padding: 0;
+  box-shadow: var(--rc-drop-shadow);
+}
+.rc-tint-swatch.is-on {
+  outline: 2px solid var(--rc-accent);
+  outline-offset: 1px;
+}
+.rc-julie-custom {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.3rem !important;
+  font-size: 0.7rem;
+}
+.rc-julie-custom input[type="color"] {
+  width: 1.6rem;
+  height: 1.3rem;
+  padding: 0;
+  border: 1px solid var(--rc-cap-rule);
+  background: var(--rc-panel);
+  cursor: pointer;
+}
+.rc-julie-custom input[type="text"] {
+  width: 5.5rem;
+  font-family: var(--rc-font-mono);
+  font-size: 0.65rem;
+  padding: 0.2rem 0.3rem;
+}
+
+.rc-plate-preview-wrap {
+  margin: 0;
+  padding: 0.55rem 0.6rem 0.65rem;
+  border: 1px dashed var(--rc-cap-rule);
+  border-radius: var(--rc-r-8);
+  background:
+    radial-gradient(circle at 50% 30%, var(--rc-panel), var(--rc-panel));
+  text-align: center;
+  min-width: 9.2rem;
+}
+.rc-plate-preview-lab {
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rc-mute);
+  margin-bottom: 0.4rem;
+}
+
+/* cart plastic = rom-cart-face.css (linked in index.html · shared with Launcher) */
+
+.rc-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  margin-top: 0.35rem;
+}
+.rc-form-err {
+  margin: 0;
+  color: var(--rc-bad);
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+}
+
+.rc-foot {
+  margin-top: 1.1rem;
+  font-family: var(--rc-font-mono);
+  font-size: 0.7rem;
+  color: var(--rc-mute);
+  border-top: 1px solid var(--rc-accent-a28);
+  padding-top: 0.45rem;
+}
+
+.rc-empty {
+  list-style: none;
+  font-family: var(--rc-font-mono);
+  font-size: 0.72rem;
+  color: var(--rc-mute);
+  padding: 0.75rem;
+  grid-column: 1 / -1;
+}
+
+/* legacy bins (unused path) */
+.rc-bins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rc-index-card {
+  /* kept for form/legacy; bay uses .rc-bay-strip */
+  display: none;
+}
+
+/* colorpick custom julie swatch; popover uses this rom's --dex-* tokens */
+
+button.cp-swatch, button.chip-color, button.iox-swatch, button.edge-swatch, button.arch-swatch, button.dress-swatch, button.rc-julie-swatch {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid currentColor;
+  border-radius: var(--rc-r-2);
+  background: var(--sw, transparent);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+.cp-native-color {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-julie-custom { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* skin polish 2026-11-18: title bar on the shared pattern (TFC / CAB / MED):
+ * cap height + cap ink + 1px cap rule, a code chip that opens the Deck menu, then the logo. */
+:where(:root:not([data-dsc-skin])) .rc-bar {
+  flex: 0 0 var(--dex-cap-h);
+  height: var(--dex-cap-h);
+  gap: 8px;
+  padding: 0 0 0 8px;
+  background: var(--rc-cap-bg);
+  color: var(--rc-cap-ink);
+  border-bottom: 1px solid var(--rc-cap-rule);
+}
+:where(:root:not([data-dsc-skin])) .rc-logo { color: var(--rc-cap-ink); font-size: 0.9rem; }
+:where(:root:not([data-dsc-skin])) .rc-chip {
+  flex: 0 0 auto;
+  cursor: pointer;
+  font-family: var(--rc-font-chip);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  background: var(--rc-chip-bg);
+  color: var(--rc-chip-fg);
+  box-shadow: var(--rc-chip-bevel);
+  padding: 2px 6px;
+  border-radius: var(--rc-chip-radius);
+}
+/* rail text was muted-on-tint (unreadable on DETECTIVE): use skin ink */
+.rc-kicker { color: var(--rc-ink); opacity: 0.78; }
+.rc-rail-stats { color: var(--rc-ink); }
+/* skinroles: the shell's spine and tape are skin-only; the rom's own look has no such pieces */
+:root:not([data-dsc-skin]) .dex-shell-spine, :root:not([data-dsc-skin]) .dex-shell-tape { display: none; }
+
+/* right-click / long-press menus (ROM Cat): same role tokens as the rest of the page */
+.rc-shelf-item,
+.rc-rom-slot {
+  -webkit-touch-callout: none;
+}
+.rc-ctx {
+  position: fixed;
+  z-index: 1000;
+  box-sizing: border-box;
+  min-width: 12rem;
+  max-width: min(20rem, calc(100vw - 12px));
+  max-height: calc(100vh - 12px);
+  overflow-y: auto;
+  padding: 0.3rem;
+  background: var(--rc-panel-hi);
+  color: var(--rc-ink);
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-4);
+  box-shadow: var(--rc-pop-shadow);
+  font-family: var(--rc-font-mono);
+  font-size: 0.75rem;
+}
+.rc-ctx-item {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--rc-r-3);
+  cursor: pointer;
+}
+.rc-ctx-item:hover,
+.rc-ctx-item:focus-visible {
+  background: var(--rc-btn-hover);
+  border-color: var(--rc-accent);
+  outline: none;
+}
+.rc-ctx-item.is-danger {
+  color: var(--rc-bad);
+}
+.rc-ctx-sep {
+  height: 1px;
+  margin: 0.25rem 0.2rem;
+  background: var(--rc-cap-rule);
+}
+.rc-copybuf {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  opacity: 0;
+}
+
+/* status line (aria-live): messages show here instead of popups */
+.rc-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 1100;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: min(36rem, calc(100vw - 1.5rem));
+  padding: 0.5rem 0.75rem;
+  transform: translateX(-50%);
+  background: var(--rc-panel-hi);
+  color: var(--rc-ink);
+  border: 1px solid var(--rc-cap-rule);
+  border-radius: var(--rc-r-4);
+  box-shadow: var(--rc-pop-shadow);
+  font-family: var(--rc-font-mono);
+  font-size: 0.75rem;
+  line-height: 1.3;
+  opacity: 0;
+  pointer-events: none;
+}
+.rc-toast.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+.rc-toast.is-error {
+  border-color: var(--rc-bad);
+}
+.rc-toast:not(.is-on) .rc-toast-x {
+  display: none;
+}
+/* in-ROM confirm dialog (replaces the browser confirm) */
+.rc-confirm {
+  max-width: min(26rem, 92vw);
+}
+.rc-confirm-body {
+  padding: 0.75rem 0.85rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.rc-confirm-msg {
+  margin: 0;
+  font-family: var(--rc-font-mono);
+  font-size: 0.78rem;
+  line-height: 1.45;
+  white-space: pre-line;
+}
+.rc-confirm .rc-form-actions {
+  justify-content: flex-end;
+}
+.rc-confirm .rc-btn-danger {
+  margin-left: 0;
+}
+
+/* hidden from the catalog (kept on file; "Show hidden" brings them into view) */
+.rc-shelf-item.is-cat-hidden,
+.rc-rom-slot.is-cat-hidden .rc-rom-product {
+  opacity: 0.55;
+  border-style: dashed;
+}
+.rc-cat-hidden-tag {
+  font-family: var(--rc-font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  color: var(--rc-bad);
+}
+
+/* polish dec16: card Show again stays on one line */
+.rc-rom-card-actions .rc-btn {
+  white-space: nowrap;
+}
+
+/* polish2 dec16: narrow screens, "HIDDEN FROM CATALOG" can wrap instead of being cut */
+.rc-cat-hidden-tag {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.rc-cat-hidden-short {
+  display: none;
+}
+@media (max-width: 520px) {
+  /* producer tiles are narrow here: show just "HIDDEN" */
+  .rc-shelf-item .rc-cat-hidden-long {
+    display: none;
+  }
+  .rc-shelf-item .rc-cat-hidden-short {
+    display: inline;
+  }
+}
+
+/* polish3 dec16: narrow screens */
+@media (max-width: 720px) {
+  /* header count drops to its own line instead of running off the right edge */
+  .rc-catalog-rail {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .rc-kicker {
+    flex: 1 1 0;
+  }
+  .rc-rail-stats {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+  }
+}
+@media (max-width: 560px) {
+  /* tagline wraps to two lines instead of "the ca…" */
+  .rc-kicker {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.25;
+  }
+}
+@media (max-width: 480px) {
+  /* status line uses the full width, text beside Dismiss, so it stays a few lines */
+  .rc-toast {
+    left: 0.6rem;
+    right: 0.6rem;
+    transform: none;
+    max-width: none;
+    padding: 0.4rem 0.55rem;
+    gap: 0.5rem;
+    font-size: 0.7rem;
+  }
+  .rc-toast-text {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}

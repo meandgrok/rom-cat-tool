@@ -2,12 +2,16 @@
 <html lang="en" data-theme="DEX_DARK">
 <head>
   <meta charset="utf-8" />
+  <script>/* Inside any iframe (Rosewood OS window) never paint romCAT's own header, even before the desk marks hosted mode */
+  try { if (window.self !== window.top) document.documentElement.setAttribute("data-rw-framed", "true"); } catch (e) { document.documentElement.setAttribute("data-rw-framed", "true"); }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ROM CAT · cc.rom</title>
+  <title>romCAT</title>
   <link rel="stylesheet" href="/rom-cart-face.css" />
   <link rel="stylesheet" href="/app.css?v=20261216-confirm" />
   <link rel="stylesheet" href="/rom-page.css?v=20261213-polish" />
   <link rel="stylesheet" href="/rom-editor.css?v=20261213-polish" />
+  <link rel="stylesheet" href="/posh.css?v=1" />
   <script src="/skins/dsc-load.js" data-rom="cc.rom" data-pick></script>
   <link rel="stylesheet" href="/mypi/libs/colorpick/colorpick.css" />
 </head>
@@ -17,12 +21,12 @@
     <div class="rc-bg-line rc-bg-b">MAKERS · CASES · LITTLE PLASTIC WORLDS</div>
   </div>
 
-  <header class="rc-bar dex-shell" data-deck-chrome>
-    <span class="dex-shell-spine" aria-hidden="true"></span>
-    <span class="rc-chip dex-shell-chip" data-deck-menu title="cc.rom · Deck menu (Alt+M)">ROM</span>
-    <span class="rc-logo dex-shell-mark" data-shell-stamp="CATALOG">ROM <strong>Cat</strong></span>
-    <span class="rc-drag dex-shell-drag" data-deck-drag aria-hidden="true"></span>
-    <span class="dex-shell-tape" aria-hidden="true"></span>
+  <header class="rc-bar rw-win-bar" data-rw-standalone-header data-deck-chrome>
+    <span class="rw-cart-btn rc-chip dex-shell-chip" data-deck-menu aria-label="romCAT menu" role="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="20" height="20" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 7h8M8 11h8M8 15h5"/></svg>
+    </span>
+    <span class="rc-logo rw-win-title dex-shell-mark" id="rwWinTitle" data-shell-stamp="CATALOG">romCAT</span>
+    <span class="rc-drag rw-win-drag dex-shell-drag" data-deck-drag aria-hidden="true"></span>
     <div class="rc-win" data-deck-window-controls></div>
   </header>
 
@@ -39,7 +43,7 @@
       <div class="rc-toolbar">
         <h1 class="rc-h">Producers</h1>
         <button type="button" class="rc-btn" id="btnShowHidden" aria-pressed="false" hidden>Show hidden</button>
-        <button type="button" class="rc-btn" id="btnNewProducer">+ Producer</button>
+        <button type="button" class="rc-btn rc-btn-primary rw-btn-primary" id="btnNewProducer">+ Producer</button>
       </div>
       <ul class="rc-shelf" id="producerShelf"></ul>
     </section>
@@ -142,8 +146,8 @@
                 <div class="rc-julie-tints" id="r_julie_tints"></div>
                 <label class="rc-julie-custom">
                   custom
-                  <button type="button" class="rc-julie-swatch" id="r_julie_swatch" style="--sw:#c01830" title="pick any julie plastic" aria-haspopup="dialog"></button><!-- skin-lint: data (default julie plastic) -->
-                  <input type="color" id="r_julie_color" class="cp-native-color" value="#c01830" title="pick any julie plastic" />
+                  <button type="button" class="rc-julie-swatch" id="r_julie_swatch" style="--sw:#c01830" data-tip="Pick any julie plastic" aria-haspopup="dialog"></button><!-- skin-lint: data (default julie plastic) -->
+                  <input type="color" id="r_julie_color" class="cp-native-color" value="#c01830" data-tip="Pick any julie plastic" />
                   <input type="text" id="r_julie_hex" maxlength="9" placeholder="#c01830" spellcheck="false" />
                 </label>
                 <input type="hidden" id="r_julie_tint" value="red" />
@@ -170,7 +174,7 @@
           </div>
           <div class="rc-plate-preview-wrap" aria-label="Full ROM case preview">
             <div class="rc-plate-preview-lab">Case preview</div>
-            <div class="rc-plate-preview-cart shell-classicboi" id="r_case_preview" title="cart face (shared)">
+            <div class="rc-plate-preview-cart shell-classicboi" id="r_case_preview">
               <span class="rc-prev-shell" aria-hidden="true"></span>
               <span class="rc-prev-notch" aria-hidden="true"></span>
               <span class="rc-prev-well" aria-hidden="true"></span>
@@ -217,6 +221,8 @@
   <script src="/cases/romfit-load.js"></script>
     <script src="/mypi/libs/colorpick/colorpick.js"></script>
   <script src="/mypi/libs/colorpick/colorpick-bind.js"></script>
+  <div class="rw-tooltip" id="rwTip" role="tooltip" hidden></div>
   <script src="/app.js?v=20261216-confirm"></script>
+  <script src="/posh.js?v=1"></script>
 </body>
 </html>

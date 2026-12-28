@@ -1,0 +1,197 @@
+/* =====================================================================
+   romCAT · Rosewood OS HIG posh pass (hig-posh-pass, Dec 27 2026)
+   Option 1 chrome, Mira DSC --dex-role-* tokens, locked --dex-role-cta-*.
+   ===================================================================== */
+:root {
+  --rw-cta-bg: linear-gradient(180deg, rgba(201, 165, 102, 0.34) 0%, rgba(164, 130, 74, 0.22) 100%);
+  --rw-cta-bg-hover: linear-gradient(180deg, rgba(201, 165, 102, 0.44) 0%, rgba(164, 130, 74, 0.30) 100%);
+  --rw-cta-border: rgba(220, 184, 118, 0.56);
+  --rw-cta-ink: #F5E6C8;
+  --rw-cta-inset: inset 0 1px 0 rgba(255, 236, 196, 0.18);
+  --rw-bar: var(--dex-role-bar, #13161D);
+  --rw-bar-ink: var(--dex-role-bar-ink, #EFECE4);
+  --rw-bar-edge: var(--dex-role-bar-edge, rgba(255, 255, 255, 0.07));
+  --rw-beam: var(--dex-role-win-beam, linear-gradient(90deg, #2B8F96, #DFB460));
+  --rw-app: var(--dex-role-app, var(--grm-bg));
+  --rw-panel: var(--dex-role-panel, var(--grm-panel));
+  --rw-ink: var(--dex-role-ink, var(--grm-ink));
+  --rw-mute: var(--dex-role-mute, var(--grm-dim));
+  --rw-field: var(--dex-role-field, var(--grm-panel2));
+  --rw-field-edge: var(--dex-role-field-edge, var(--grm-line));
+  --rw-edge: var(--dex-role-edge-soft, rgba(255, 255, 255, 0.07));
+  --rw-btn-edge: var(--dex-role-btn-edge, rgba(255, 255, 255, 0.11));
+  --rw-select: var(--dex-role-select, rgba(223, 180, 96, 0.13));
+  --rw-menu: var(--dex-role-menu, #161A24);
+  --rw-menu-ink: var(--dex-role-menu-ink, #EFECE4);
+  --rw-menu-edge: var(--dex-role-menu-edge, rgba(223, 185, 119, 0.34));
+  --rw-menu-hover: var(--dex-role-menu-hover, rgba(223, 180, 96, 0.13));
+  --rw-menu-sep: var(--dex-role-menu-sep, rgba(255, 255, 255, 0.08));
+  --rw-toast-bg: var(--dex-role-toast, var(--rw-menu));
+  --rw-toast-ink: var(--dex-role-toast-ink, var(--rw-menu-ink));
+  --rw-toast-edge: var(--dex-role-toast-edge, rgba(223, 185, 119, 0.34));
+  --rw-toast-shadow: var(--dex-role-toast-shadow, 0 16px 40px rgba(0, 0, 0, 0.6));
+  --rw-tip-bg: var(--dex-role-tip, var(--rw-menu));
+  --rw-tip-ink: var(--dex-role-tip-ink, var(--rw-menu-ink));
+  --rw-tip-edge: var(--dex-role-tip-edge, rgba(223, 185, 119, 0.34));
+  --rw-brass: var(--dex-role-term-accent, #E4C17D);
+  --rw-danger: var(--dex-role-danger, #E08A8A);
+  --rw-scrim: rgba(4, 6, 10, 0.55);
+  --rw-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+:root[data-scheme="light"],
+:root:not([data-dsc-skin])[data-theme="DEX_LIGHT"] {
+  --rw-cta-bg: linear-gradient(180deg, #7C6238 0%, #6F5732 100%);
+  --rw-cta-bg-hover: linear-gradient(180deg, #735A34 0%, #664E2C 100%);
+  --rw-cta-border: rgba(74, 56, 28, 0.55);
+  --rw-cta-ink: #FAF6EE;
+  --rw-cta-inset: inset 0 1px 0 rgba(255, 244, 220, 0.24);
+  --rw-bar: var(--dex-role-bar, #F2EDE2);
+  --rw-bar-ink: var(--dex-role-bar-ink, #16191F);
+  --rw-bar-edge: var(--dex-role-bar-edge, rgba(110, 94, 70, 0.16));
+  --rw-beam: var(--dex-role-win-beam, linear-gradient(90deg, #237C82, #9E7830));
+  --rw-edge: var(--dex-role-edge-soft, rgba(110, 94, 70, 0.15));
+  --rw-btn-edge: var(--dex-role-btn-edge, rgba(110, 94, 70, 0.22));
+  --rw-select: var(--dex-role-select, rgba(158, 120, 48, 0.13));
+  --rw-menu: var(--dex-role-menu, #FAF7F0);
+  --rw-menu-ink: var(--dex-role-menu-ink, #16191F);
+  --rw-menu-edge: var(--dex-role-menu-edge, rgba(124, 98, 56, 0.32));
+  --rw-menu-hover: var(--dex-role-menu-hover, rgba(158, 120, 48, 0.11));
+  --rw-menu-sep: var(--dex-role-menu-sep, rgba(110, 94, 70, 0.14));
+  --rw-toast-edge: var(--dex-role-toast-edge, rgba(124, 98, 56, 0.32));
+  --rw-toast-shadow: var(--dex-role-toast-shadow, 0 14px 34px rgba(30, 26, 18, 0.16));
+  --rw-tip-edge: var(--dex-role-tip-edge, rgba(124, 98, 56, 0.32));
+  --rw-brass: var(--dex-role-term-accent, #7C6238);
+  --rw-danger: var(--dex-role-danger, #A33A3A);
+  --rw-scrim: rgba(40, 32, 20, 0.28);
+}
+
+body.grm { background: var(--rw-app); color: var(--rw-ink); font-family: var(--rw-sans); }
+
+/* ---- One top bar (standalone only) ---- */
+header.rc-bar.rw-win-bar {
+  box-shadow: none !important;
+  position: relative;
+  display: flex; align-items: center; gap: 10px;
+  height: 44px; flex: 0 0 44px; padding: 0 12px;
+  background: var(--rw-bar) !important; color: var(--rw-bar-ink) !important;
+  border-bottom: 1px solid var(--rw-bar-edge);
+  user-select: none;
+}
+.rw-win-bar::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--rw-beam); }
+.rw-win-bar .rw-cart-btn {
+  width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 8px; color: var(--rw-brass) !important; cursor: pointer;
+  background: color-mix(in srgb, var(--rw-brass) 10%, transparent) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rw-brass) 34%, transparent);
+  border: 0 !important; padding: 0 !important;
+}
+.rw-win-bar .rw-win-title {
+  font-family: var(--rw-sans) !important; font-size: 13.5px !important; font-weight: 600 !important;
+  letter-spacing: 0.01em !important; text-transform: none !important;
+  color: var(--rw-bar-ink) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.rw-win-drag { flex: 1; align-self: stretch; }
+html[data-rosewood-hosted="true"] [data-rw-standalone-header],
+html[data-rw-framed="true"] [data-rw-standalone-header] { display: none !important; }
+
+
+/* ---- romCAT surfaces ---- */
+body.rc { background: var(--rw-app, var(--dex-role-app, #0E1015)); color: var(--rw-ink); font-family: var(--rw-sans); }
+:root[data-scheme="light"] body.rc { --rw-app: var(--dex-role-app, #FAF7F0); }
+body.rc .rc-bg { opacity: 0.35; }
+
+/* catalog strip: quiet whisper line, not a colored band */
+.rc-catalog-rail {
+  background: transparent !important;
+  border-bottom: 1px solid var(--rw-edge) !important;
+  box-shadow: none !important;
+  padding: 8px 32px !important;
+  gap: 12px;
+}
+.rc-rail-mark {
+  background: transparent !important; color: var(--rw-brass) !important;
+  padding: 0 !important; font-family: var(--rw-sans) !important;
+  font-size: 10.5px !important; letter-spacing: 0.14em !important;
+}
+.rc-kicker { font-family: var(--rw-sans) !important; font-size: 12.5px !important; color: var(--rw-mute) !important; font-style: italic; }
+.rc-rail-stats { font-family: var(--rw-sans) !important; font-size: 12.5px !important; color: var(--rw-mute) !important; }
+.rc-rail-pip { background: transparent !important; color: var(--rw-ink) !important; padding: 0 !important; font-weight: 600; }
+
+.rc-main { padding: 22px 32px 28px !important; }
+.rc-toolbar { margin: 0 0 16px !important; gap: 8px !important; }
+.rc-h { font-family: var(--rw-sans) !important; font-size: 26px !important; font-weight: 650 !important; letter-spacing: -0.01em; color: var(--rw-ink) !important; }
+h2.rc-h { font-size: 19px !important; }
+
+/* buttons */
+.rc-btn {
+  font-family: var(--rw-sans) !important; font-size: 12.5px !important;
+  border-radius: 9px !important;
+}
+.rc-btn-primary, .rw-btn-primary {
+  background: var(--rw-cta-bg) !important;
+  color: var(--rw-cta-ink) !important;
+  border: 1px solid var(--rw-cta-border) !important;
+  box-shadow: var(--rw-cta-inset) !important;
+  font-weight: 600 !important;
+  filter: none !important;
+  min-height: 32px;
+}
+.rc-btn-primary:hover, .rw-btn-primary:hover { background: var(--rw-cta-bg-hover) !important; filter: none !important; color: var(--rw-cta-ink) !important; }
+
+/* producer cards & ROM bins: softer edges */
+.rc-shelf .rc-tile, .rc-producer-tile, #producerShelf > li > * { border-radius: 12px; }
+
+/* right-click menu: 27px rows, 12px type, icon per action */
+.rc-ctx {
+  background: var(--rw-menu) !important; color: var(--rw-menu-ink) !important;
+  border: 1px solid var(--rw-menu-edge) !important; border-radius: 10px !important;
+  padding: 5px !important; box-shadow: var(--rw-toast-shadow) !important;
+  font-family: var(--rw-sans) !important;
+}
+.rc-ctx-item {
+  display: flex !important; align-items: center; gap: 9px;
+  height: 27px; padding: 0 9px !important;
+  font-size: 12px !important; border-radius: 6px !important; border-color: transparent !important;
+}
+.rc-ctx-item:hover, .rc-ctx-item:focus-visible { background: var(--rw-menu-hover) !important; border-color: transparent !important; }
+.rc-ctx-ic { width: 14px; height: 14px; flex: 0 0 14px; opacity: 0.85; }
+.rc-ctx-sep { background: var(--rw-menu-sep) !important; margin: 4px 2px !important; }
+
+.rw-ic { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.rw-ic use { fill: none; stroke: currentColor; }
+
+/* dialogs */
+.rc-confirm-body, dialog.rc-confirm {
+  background: var(--rw-menu) !important; color: var(--rw-menu-ink) !important;
+  border-color: var(--rw-menu-edge) !important; border-radius: 14px !important;
+}
+dialog::backdrop { background: var(--rw-scrim); backdrop-filter: blur(2px); }
+
+/* toast: standardized top-center */
+.rc-toast {
+  top: 14px !important; bottom: auto !important;
+  background: var(--rw-toast-bg) !important; color: var(--rw-toast-ink) !important;
+  border: 1px solid var(--rw-toast-edge) !important; border-radius: 12px !important;
+  box-shadow: var(--rw-toast-shadow) !important;
+  font-family: var(--rw-sans) !important; font-size: 13px !important;
+}
+html:not([data-rosewood-hosted="true"]):not([data-rw-framed="true"]) .rc-toast { top: 56px !important; }
+html[data-rosewood-hosted="true"] .rc-toast,
+html[data-rw-framed="true"] .rc-toast { display: none !important; }
+.rc-toast-x { border: 0 !important; background: transparent !important; color: var(--rw-mute) !important; }
+
+.rw-tooltip {
+  position: fixed; z-index: 2000; pointer-events: none;
+  max-width: 280px; padding: 5px 9px;
+  background: var(--rw-tip-bg); color: var(--rw-tip-ink);
+  border: 1px solid var(--rw-tip-edge); border-radius: 8px;
+  box-shadow: var(--rw-toast-shadow);
+  font-family: var(--rw-sans); font-size: 12px; line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.rw-tooltip[hidden] { display: none; }
+
+.rc-foot { font-family: var(--rw-sans) !important; color: var(--rw-mute) !important; }
+
+/* keep the case · stockroom line readable on the shelf cards */
+#viewProducer .rc-rom-product-sub { letter-spacing: 0.01em; }

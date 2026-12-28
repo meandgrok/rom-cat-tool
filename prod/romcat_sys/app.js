@@ -1708,6 +1708,7 @@
       b.setAttribute("role", "menuitem");
       b.tabIndex = -1;
       b.textContent = it.label;
+      if (window.rwMenuIcon) window.rwMenuIcon(b, it.label);
       b.addEventListener("click", () => {
         closeMenu(false);
         it.run();

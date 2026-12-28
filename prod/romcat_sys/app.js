@@ -162,7 +162,16 @@
     const nR = allR.filter((r) => !romCatHidden(r)).length;
     const hP = allP.length - nP;
     const hR = allR.length - nR;
-    const whisper = data.whisper || "the catalog that files the makers · and the makers' ROMs";
+    // The whisper line follows the live catalog: "empty drawer" only while it is
+    // really empty; once anything is filed, show the live count summary.
+    let whisper;
+    if (allP.length || allR.length) {
+      whisper =
+        `${allP.length} producer${allP.length === 1 ? "" : "s"} · ${allR.length} ROM${allR.length === 1 ? "" : "s"}`;
+    } else {
+      const saved = String(data.whisper || "").trim();
+      whisper = saved || "empty drawer";
+    }
     if (kicker) kicker.textContent = whisper;
     const stats = document.getElementById("railStats");
     if (stats) {
@@ -180,8 +189,8 @@
         r.id === "romcat"
     );
     foot.textContent = self
-      ? "Dewey Catalog Co. · braid intact · ROM Cat is filed under CO.DCC"
-      : "Dewey Catalog Co. · WARNING · file ROM Cat on its own shelf or the braid frays";
+      ? "Dewey Catalog Co. · braid intact · romCAT is filed under CO.DCC"
+      : "Dewey Catalog Co. · WARNING · file romCAT on its own shelf or the braid frays";
   }
 
   function showProducers() {

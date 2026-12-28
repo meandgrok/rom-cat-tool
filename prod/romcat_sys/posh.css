@@ -195,3 +195,9 @@ html[data-rw-framed="true"] .rc-toast { display: none !important; }
 
 /* keep the case · stockroom line readable on the shelf cards */
 #viewProducer .rc-rom-product-sub { letter-spacing: 0.01em; }
+
+/* Whisper line and toast Dismiss: readable secondary ink (>= 4.5:1) in both skins */
+.rc-kicker { color: var(--rw-ink) !important; opacity: 0.82 !important; }
+:root[data-scheme="light"] .rc-kicker { opacity: 0.86 !important; }
+.rc-toast-x { color: var(--rw-toast-ink) !important; opacity: 0.9 !important; text-decoration: underline; text-underline-offset: 2px; }
+.rc-toast-x:hover { opacity: 1 !important; }

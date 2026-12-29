@@ -14,6 +14,12 @@ ROM CAT is a library-card catalog for a collection of Pocket ROMs. It lists
 **producers** (the makers, or houses, that ROMs belong to) and each producer's
 **ROMs**, shown as little cartridge cases on a shelf.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/romcat-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/screenshots/romcat-light.png">
+  <img alt="romCAT showing Moonberry Workshop and a shelf of four cartridges: Paper Garden, Lighthouse Letters, Teacup Railway, and Moonlit Orchestra." src="docs/screenshots/romcat-light.png" width="100%">
+</picture>
+
 - **Producers:** add and edit a producer with its company name, mission
   statement, notes, chip code, and address.
 - **ROMs:** add and edit a ROM with its name, description, notes, chip code

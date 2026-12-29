@@ -1,4 +1,8 @@
-![ROM-CAT](header.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/banner/romcat-banner-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/banner/romcat-banner-light.png">
+  <img alt="romCAT: A catalog of ROM makers and the ROMs they make." src="docs/banner/romcat-banner-light.png" width="100%">
+</picture>
 
 # ROM CAT · cc.rom
 
